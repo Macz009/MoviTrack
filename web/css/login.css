@@ -1,0 +1,244 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#0f172a;
+}
+
+.login-page{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:58% 42%;
+}
+
+/* LADO IZQUIERDO */
+
+.login-image{
+    position:relative;
+    background:
+        linear-gradient(180deg, rgba(15,61,110,.82), rgba(15,61,110,.92)),
+        url("../img/fondo-login.jpg");
+    background-size:cover;
+    background-position:center;
+}
+
+.login-image::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg, transparent 70%, rgba(244,247,251,.25));
+}
+
+.image-text{
+    position:absolute;
+    left:60px;
+    bottom:60px;
+    color:white;
+    max-width:560px;
+    z-index:2;
+}
+
+.image-text h2{
+    font-size:34px;
+    margin-bottom:14px;
+}
+
+.image-text p{
+    font-size:17px;
+    line-height:1.6;
+    font-weight:bold;
+}
+
+/* LADO DERECHO */
+
+.login-panel{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f4f7fb;
+    padding:50px;
+}
+
+.login-card{
+    width:100%;
+    max-width:460px;
+    background:white;
+    padding:52px;
+    border-radius:24px;
+    box-shadow:0 18px 45px rgba(15,61,110,.16);
+    border:1px solid #e5edf5;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:36px;
+}
+
+.brand-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:#0f3d6e;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.brand h1{
+    color:#0f3d6e;
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:.5px;
+}
+
+.login-card h2{
+    color:#0f3d6e;
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#64748b;
+    font-size:15px;
+    line-height:1.5;
+    margin-bottom:30px;
+}
+
+label{
+    display:block;
+    color:#0f3d6e;
+    font-weight:bold;
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+input[type="email"],
+input[type="password"]{
+    width:100%;
+    padding:15px;
+    border:1px solid #dbe2ea;
+    background:#f8fafc;
+    border-radius:12px;
+    margin-bottom:20px;
+    outline:none;
+    font-size:14px;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus{
+    border-color:#1565c0;
+    box-shadow:0 0 0 3px rgba(21,101,192,.12);
+}
+
+.label-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.label-row a{
+    color:#1565c0;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:26px;
+}
+
+.remember label{
+    margin:0;
+    color:#475569;
+    font-weight:normal;
+}
+
+button{
+    width:100%;
+    background:#1565c0;
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:15px;
+}
+
+button:hover{
+    background:#0f3d6e;
+}
+
+.register{
+    margin-top:30px;
+    padding-top:24px;
+    border-top:1px solid #e5e7eb;
+    text-align:center;
+    color:#475569;
+    font-size:14px;
+}
+
+.register a{
+    color:#1565c0;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.footer-text{
+    text-align:center;
+    margin-top:18px;
+    color:#94a3b8;
+    font-size:12px;
+}
+
+@media(max-width:900px){
+    .login-page{
+        grid-template-columns:1fr;
+    }
+
+    .login-image{
+        min-height:300px;
+    }
+
+    .login-panel{
+        padding:30px 20px;
+    }
+
+    .login-card{
+        max-width:100%;
+        padding:38px 28px;
+    }
+}
+.error-login{
+    background:#fff5f5;
+    border:1px solid #fecaca;
+    border-left:6px solid #dc2626;
+    color:#991b1b;
+    padding:12px 14px;
+    border-radius:10px;
+    margin:0 0 22px 0;
+    box-shadow:0 4px 12px rgba(220,38,38,0.12);
+}
+
+.error-login strong{
+    display:block;
+    font-size:14px;
+    margin-bottom:4px;
+}
+
+.error-login span{
+    display:block;
+    font-size:13px;
+}
