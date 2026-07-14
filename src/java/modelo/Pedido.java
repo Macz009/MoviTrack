@@ -11,6 +11,7 @@ public class Pedido {
     private double temperaturaMax;
     private String conductor;
     private String estado;
+    private int idRepartidor;
 
     public Pedido() {
     }
@@ -86,5 +87,11 @@ public class Pedido {
     public void setEstado(String estado) {
         this.estado = estado;
     }
+    public int getIdRepartidor() {
+    return idRepartidor;
+    }
 
+    public void setIdRepartidor(int idRepartidor) {
+    this.idRepartidor = idRepartidor;
+    }
 }

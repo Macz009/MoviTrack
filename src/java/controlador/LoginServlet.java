@@ -13,27 +13,43 @@ import modelo.Usuario;
 @WebServlet(name = "LoginServlet", urlPatterns = {"/LoginServlet"})
 public class LoginServlet extends HttpServlet {
 
-    UsuarioDAO dao = new UsuarioDAO();
+    private final UsuarioDAO dao = new UsuarioDAO();
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doPost(
+            HttpServletRequest request,
+            HttpServletResponse response
+    ) throws ServletException, IOException {
 
         String correo = request.getParameter("correo");
         String clave = request.getParameter("clave");
 
-        Usuario usuario = dao.validarLogin(correo, clave);
+        Usuario usuario =
+                dao.validarLogin(correo, clave);
 
         if (usuario != null) {
 
-            HttpSession sesion = request.getSession();
-            sesion.setAttribute("usuario", usuario);
+            HttpSession sesion =
+                    request.getSession(true);
 
-            response.sendRedirect("DashboardServlet");
+            sesion.setAttribute(
+                    "usuario",
+                    usuario
+            );
+
+            sesion.setMaxInactiveInterval(
+                    30 * 60
+            );
+
+            response.sendRedirect(
+                    "DashboardServlet"
+            );
 
         } else {
 
-            response.sendRedirect("login.jsp?error=1");
+            response.sendRedirect(
+                    "login.jsp?error=1"
+            );
         }
     }
 }
